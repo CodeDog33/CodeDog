@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>이름 | Portfolio</title>
-  <meta name="description" content="포트폴리오 소개 문구를 입력하세요." />
+  <title>강선나 | Security Operations & DFIR Portfolio</title>
+  <meta name="description" content="로그와 아티팩트를 근거로 공격 흐름을 해석하는 Security Operations & DFIR Analyst 지망생 강선나의 포트폴리오입니다." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -710,6 +710,11 @@
       gap: 8px;
     }
 
+    .number-list li span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
     .number-list b {
       color: var(--heading);
       font-weight: 800;
@@ -848,15 +853,19 @@
 
     .problem-panel.is-active {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
 
     .problem-card {
+      min-width: 0;
       padding: 22px;
     }
 
     .problem-card .story-box {
+      min-width: 0;
       margin-bottom: 12px;
+      overflow-wrap: anywhere;
     }
 
     .problem-card .story-box:last-child {
@@ -869,6 +878,7 @@
       color: var(--muted);
       font-size: 13px;
       padding-left: 12px;
+      overflow-wrap: anywhere;
     }
 
     .problem-highlight {
@@ -876,6 +886,7 @@
       color: var(--heading);
       font-size: 13px;
       font-weight: 800;
+      overflow-wrap: anywhere;
     }
 
     .problem-empty {
@@ -1162,14 +1173,19 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
+    }
+
+    #contact .section-narrow {
+      width: min(100% - 32px, 1120px);
     }
 
     .contact-card {
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
       padding: 18px;
     }
 
@@ -1496,7 +1512,6 @@
             <span class="tag">DFIR</span>
             <span class="tag">Threat Detection</span>
             <span class="tag">자동화</span>
-            <span class="tag">중국어</span>
           </div>
           <div class="actions hero-motion" style="--motion-delay: 1220ms">
             <a class="button button-primary" href="#projects">View Projects</a>
@@ -1622,7 +1637,7 @@
         <article class="project-card reveal" id="project-2">
           <p class="project-date">2023.05</p>
           <div class="project-title-line">
-            <h3 class="project-title">Enterprise News Event Extraction Methods and Applications</h3>
+            <h3 class="project-title">Chinese News Event Extraction with Machine Learning</h3>
             <span class="badge">중국어 NLP 졸업논문</span>
           </div>
           <p class="project-summary">중국어 기업 뉴스에서 사건 정보를 계층적으로 추출하고, 전처리·TF-IDF·머신러닝 모델 비교를 통해 최적 분류 모델을 검증한 NLP 연구</p>
@@ -1718,13 +1733,13 @@
             </section>
             <section class="story-box action">
               <span class="story-label">ACTION</span>
-              <span class="role-pill is-completed">Completed So Far</span>
+              <span class="role-pill is-completed">완료한 부분</span>
               <ol class="number-list">
                 <li><em>1.</em><span>실험 환경으로 사용할 결제 시스템 인프라를 외부 구간, DMZ, 업무망, 결제 구간, 계정계, 원장 보안구간으로 나누어 설계</span></li>
                 <li><em>2.</em><span>각 구간의 보안 경계와 서비스 흐름을 정리하고, 컨테이너 침해사고 분석에 필요한 관측 지점을 검토</span></li>
                 <li><em>3.</em><span>Cilium/Hubble로 Pod 간 네트워크 흐름을 보고, Tetragon으로 컨테이너 내부 시스템 행위를 확인하는 방향으로 범위 정리</span></li>
               </ol>
-              <span class="role-pill is-progress">In Progress</span>
+              <span class="role-pill is-progress">진행 중</span>
               <ol class="number-list" start="4">
                 <li><em>4.</em><span>웹서버와 netshoot으로 가벼운 통신을 발생시키고 Hubble에서 Pod 간 네트워크 이벤트가 남는지 확인 중</span></li>
                 <li><em>5.</em><span>웹서버에 요청을 보낸 뒤 Tetragon에서 프로세스 실행과 시스템 이벤트가 관측되는지 확인 중</span></li>
@@ -2021,18 +2036,7 @@
               <span class="contact-value">pshanna66@gmail.com</span>
             </span>
           </a>
-          <a class="contact-card reveal" href="tel:+821096306411">
-            <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <path d="M7.4 4.6 9.2 8c.4.75.23 1.67-.41 2.23l-1.1.96a12.5 12.5 0 0 0 5.12 5.12l.96-1.1c.56-.64 1.48-.81 2.23-.41l3.4 1.8c.74.39 1.1 1.25.85 2.05l-.55 1.76c-.25.8-1 1.33-1.84 1.27C9.34 21.08 2.92 14.66 2.32 6.14c-.06-.84.47-1.59 1.27-1.84l1.76-.55c.8-.25 1.66.11 2.05.85Z" />
-              </svg>
-            </span>
-            <span>
-              <span class="contact-label">Phone</span>
-              <span class="contact-value">+82 10-9630-6411</span>
-            </span>
-          </a>
-          <a class="contact-card reveal" href="https://linkedin.com/" target="_blank" rel="noreferrer">
+          <a class="contact-card reveal" href="https://www.linkedin.com/in/seonna-kang" target="_blank" rel="noreferrer">
             <span class="contact-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M6.94 8.9H3.6v10.7h3.34V8.9ZM5.27 4.4a1.94 1.94 0 1 0 0 3.88 1.94 1.94 0 0 0 0-3.88Zm14.33 9.05c0-3.23-1.72-4.73-4.01-4.73-1.85 0-2.68 1.02-3.14 1.73V8.9H9.25v10.7h3.34v-5.29c0-1.39.26-2.73 1.98-2.73 1.7 0 1.72 1.59 1.72 2.82v5.2h3.31v-6.15Z" />
@@ -2040,7 +2044,7 @@
             </span>
             <span>
               <span class="contact-label">LinkedIn</span>
-              <span class="contact-value">linkedin.com/in/username</span>
+              <span class="contact-value">www.linkedin.com/in/seonna-kang</span>
             </span>
           </a>
           <a class="contact-card reveal" href="https://blog.naver.com/code-cat" target="_blank" rel="noreferrer">
@@ -2067,8 +2071,8 @@
         <span>Aspiring Security Operations & DFIR Analyst</span>
       </div>
       <div class="footer-links">
-        <a href="tel:+821096306411">Phone</a>
-        <a href="https://linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:pshanna66@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/seonna-kang" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="https://blog.naver.com/code-cat" target="_blank" rel="noreferrer">Blog</a>
       </div>
     </div>
